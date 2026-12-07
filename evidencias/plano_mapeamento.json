@@ -1,0 +1,2211 @@
+{
+  "alocacao": {
+    "colunas": [
+      {
+        "tabela": "alocacao",
+        "coluna": "id_turma",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "alocacao",
+        "coluna": "id_horario",
+        "ordem": 2,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "alocacao",
+        "coluna": "id_sala",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [],
+    "pk": [
+      "id_turma",
+      "id_horario"
+    ],
+    "id_natural": false,
+    "indices": [
+      {
+        "nome": "pk_alocacao",
+        "chaves": [
+          [
+            "id_turma",
+            1
+          ],
+          [
+            "id_horario",
+            1
+          ]
+        ],
+        "unique": true
+      },
+      {
+        "nome": "uq_alocacao",
+        "chaves": [
+          [
+            "id_horario",
+            1
+          ],
+          [
+            "id_sala",
+            1
+          ]
+        ],
+        "unique": true,
+        "partialFilterExpression": {
+          "$and": [
+            {
+              "id_sala": {
+                "$type": "int"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id_turma",
+          "id_horario",
+          "id_sala"
+        ],
+        "properties": {
+          "id_turma": {
+            "bsonType": "int"
+          },
+          "id_horario": {
+            "bsonType": "int"
+          },
+          "id_sala": {
+            "bsonType": [
+              "int",
+              "null"
+            ]
+          },
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "cursa": {
+    "colunas": [
+      {
+        "tabela": "cursa",
+        "coluna": "mat_estudante",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "character varying(7)",
+        "dominio": "matricula",
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "cursa",
+        "coluna": "id_turma",
+        "ordem": 2,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "cursa",
+        "coluna": "nota",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "real",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [
+      {
+        "nome": "fk_estudante",
+        "filha": "cursa",
+        "colunas": [
+          "mat_estudante"
+        ],
+        "pai": "estudante",
+        "colunas_pai": [
+          "mat_estudante"
+        ],
+        "on_delete": "CASCADE",
+        "on_update": "CASCADE",
+        "match": "s"
+      },
+      {
+        "nome": "fk_turma",
+        "filha": "cursa",
+        "colunas": [
+          "id_turma"
+        ],
+        "pai": "turma",
+        "colunas_pai": [
+          "id_turma"
+        ],
+        "on_delete": "CASCADE",
+        "on_update": "CASCADE",
+        "match": "s"
+      }
+    ],
+    "pk": [
+      "mat_estudante",
+      "id_turma"
+    ],
+    "id_natural": false,
+    "indices": [
+      {
+        "nome": "pk_cursa",
+        "chaves": [
+          [
+            "mat_estudante",
+            1
+          ],
+          [
+            "id_turma",
+            1
+          ]
+        ],
+        "unique": true
+      },
+      {
+        "nome": "ix_cursa_fk_turma",
+        "chaves": [
+          [
+            "id_turma",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "mat_estudante",
+          "id_turma",
+          "nota"
+        ],
+        "properties": {
+          "mat_estudante": {
+            "bsonType": "string",
+            "maxLength": 7
+          },
+          "id_turma": {
+            "bsonType": "int"
+          },
+          "nota": {
+            "bsonType": [
+              "double",
+              "null"
+            ]
+          },
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "curso": {
+    "colunas": [
+      {
+        "tabela": "curso",
+        "coluna": "idcurso",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": "nextval('universidade.curso_idcurso_seq'::regclass)"
+      },
+      {
+        "tabela": "curso",
+        "coluna": "nome",
+        "ordem": 2,
+        "not_null": true,
+        "tipo_sql": "character varying(100)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "curso",
+        "coluna": "grau",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "universidade.tipo_grau",
+        "dominio": null,
+        "valores_enum": [
+          "Bacharelado",
+          "Licenciatura Plena"
+        ],
+        "padrao": null
+      },
+      {
+        "tabela": "curso",
+        "coluna": "turno",
+        "ordem": 4,
+        "not_null": true,
+        "tipo_sql": "universidade.tipo_turno",
+        "dominio": null,
+        "valores_enum": [
+          "Matutino",
+          "Vespertino",
+          "Noturno",
+          "Turno Indefinido"
+        ],
+        "padrao": null
+      },
+      {
+        "tabela": "curso",
+        "coluna": "campus",
+        "ordem": 5,
+        "not_null": false,
+        "tipo_sql": "character varying(100)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "curso",
+        "coluna": "nivel",
+        "ordem": 6,
+        "not_null": false,
+        "tipo_sql": "universidade.tipo_nivel",
+        "dominio": null,
+        "valores_enum": [
+          "Graduação",
+          "Mestrado",
+          "Doutorado",
+          "Lato"
+        ],
+        "padrao": null
+      }
+    ],
+    "fks": [],
+    "pk": [
+      "idcurso"
+    ],
+    "id_natural": true,
+    "indices": [
+      {
+        "nome": "uq_curso",
+        "chaves": [
+          [
+            "nome",
+            1
+          ],
+          [
+            "turno",
+            1
+          ],
+          [
+            "campus",
+            1
+          ],
+          [
+            "nivel",
+            1
+          ]
+        ],
+        "unique": true,
+        "partialFilterExpression": {
+          "$and": [
+            {
+              "campus": {
+                "$type": "string"
+              }
+            },
+            {
+              "nivel": {
+                "$type": "string"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "nome",
+          "grau",
+          "turno",
+          "campus",
+          "nivel"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "int"
+          },
+          "nome": {
+            "bsonType": "string",
+            "maxLength": 100
+          },
+          "grau": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Bacharelado",
+              "Licenciatura Plena",
+              null
+            ]
+          },
+          "turno": {
+            "bsonType": "string",
+            "enum": [
+              "Matutino",
+              "Vespertino",
+              "Noturno",
+              "Turno Indefinido"
+            ]
+          },
+          "campus": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100
+          },
+          "nivel": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Graduação",
+              "Mestrado",
+              "Doutorado",
+              "Lato",
+              null
+            ]
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "departamento": {
+    "colunas": [
+      {
+        "tabela": "departamento",
+        "coluna": "cod_depto",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "character varying(5)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "departamento",
+        "coluna": "nome",
+        "ordem": 2,
+        "not_null": true,
+        "tipo_sql": "character varying(50)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "departamento",
+        "coluna": "chefe",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "character varying(7)",
+        "dominio": "matricula",
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "departamento",
+        "coluna": "orcamento",
+        "ordem": 4,
+        "not_null": false,
+        "tipo_sql": "real",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "departamento",
+        "coluna": "comissal",
+        "ordem": 5,
+        "not_null": false,
+        "tipo_sql": "double precision",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [
+      {
+        "nome": "fk_chefia",
+        "filha": "departamento",
+        "colunas": [
+          "chefe"
+        ],
+        "pai": "professor",
+        "colunas_pai": [
+          "mat_professor"
+        ],
+        "on_delete": "SET NULL",
+        "on_update": "CASCADE",
+        "match": "s"
+      }
+    ],
+    "pk": [
+      "cod_depto"
+    ],
+    "id_natural": true,
+    "indices": [
+      {
+        "nome": "ix_departamento_fk_chefia",
+        "chaves": [
+          [
+            "chefe",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "nome",
+          "chefe",
+          "orcamento",
+          "comissal"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "maxLength": 5
+          },
+          "nome": {
+            "bsonType": "string",
+            "maxLength": 50
+          },
+          "chefe": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 7
+          },
+          "orcamento": {
+            "bsonType": [
+              "double",
+              "null"
+            ],
+            "minimum": 0,
+            "exclusiveMinimum": true
+          },
+          "comissal": {
+            "bsonType": [
+              "double",
+              "null"
+            ]
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "disciplina": {
+    "colunas": [
+      {
+        "tabela": "disciplina",
+        "coluna": "cod_disc",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "character varying(8)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "disciplina",
+        "coluna": "nome",
+        "ordem": 2,
+        "not_null": true,
+        "tipo_sql": "character varying(40)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "disciplina",
+        "coluna": "pre_req",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "character varying(8)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "disciplina",
+        "coluna": "creditos",
+        "ordem": 4,
+        "not_null": false,
+        "tipo_sql": "smallint",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "disciplina",
+        "coluna": "depto_responsavel",
+        "ordem": 5,
+        "not_null": false,
+        "tipo_sql": "character varying(5)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [
+      {
+        "nome": "fk_pre_req",
+        "filha": "disciplina",
+        "colunas": [
+          "pre_req"
+        ],
+        "pai": "disciplina",
+        "colunas_pai": [
+          "cod_disc"
+        ],
+        "on_delete": "SET NULL",
+        "on_update": "CASCADE",
+        "match": "s"
+      },
+      {
+        "nome": "fk_responsavel",
+        "filha": "disciplina",
+        "colunas": [
+          "depto_responsavel"
+        ],
+        "pai": "departamento",
+        "colunas_pai": [
+          "cod_depto"
+        ],
+        "on_delete": "SET NULL",
+        "on_update": "CASCADE",
+        "match": "s"
+      }
+    ],
+    "pk": [
+      "cod_disc"
+    ],
+    "id_natural": true,
+    "indices": [
+      {
+        "nome": "ix_disciplina_fk_pre_req",
+        "chaves": [
+          [
+            "pre_req",
+            1
+          ]
+        ],
+        "unique": false
+      },
+      {
+        "nome": "ix_disciplina_fk_responsavel",
+        "chaves": [
+          [
+            "depto_responsavel",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "nome",
+          "pre_req",
+          "creditos",
+          "depto_responsavel"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "maxLength": 8
+          },
+          "nome": {
+            "bsonType": "string",
+            "maxLength": 40
+          },
+          "pre_req": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 8
+          },
+          "creditos": {
+            "bsonType": [
+              "int",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 12,
+            "exclusiveMaximum": true
+          },
+          "depto_responsavel": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 5
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "estudante": {
+    "colunas": [
+      {
+        "tabela": "estudante",
+        "coluna": "mat_estudante",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "character varying(7)",
+        "dominio": "matricula",
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "estudante",
+        "coluna": "cpf",
+        "ordem": 2,
+        "not_null": false,
+        "tipo_sql": "numeric(13,0)",
+        "dominio": "tipo_cpf",
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "estudante",
+        "coluna": "mc",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "numeric(2,0)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "estudante",
+        "coluna": "ano_ingresso",
+        "ordem": 4,
+        "not_null": false,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [
+      {
+        "nome": "fk_usuario",
+        "filha": "estudante",
+        "colunas": [
+          "cpf"
+        ],
+        "pai": "usuario",
+        "colunas_pai": [
+          "cpf"
+        ],
+        "on_delete": "SET NULL",
+        "on_update": "CASCADE",
+        "match": "s"
+      }
+    ],
+    "pk": [
+      "mat_estudante"
+    ],
+    "id_natural": true,
+    "indices": [
+      {
+        "nome": "uq_cpf",
+        "chaves": [
+          [
+            "cpf",
+            1
+          ]
+        ],
+        "unique": true,
+        "partialFilterExpression": {
+          "$and": [
+            {
+              "cpf": {
+                "$type": "string"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nome": "ix_estudante_fk_usuario",
+        "chaves": [
+          [
+            "cpf",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "cpf",
+          "mc",
+          "ano_ingresso"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "maxLength": 7
+          },
+          "cpf": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9]{11,13}$"
+          },
+          "mc": {
+            "bsonType": [
+              "int",
+              "null"
+            ],
+            "minimum": -99,
+            "maximum": 99
+          },
+          "ano_ingresso": {
+            "bsonType": [
+              "int",
+              "null"
+            ]
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "horario": {
+    "colunas": [
+      {
+        "tabela": "horario",
+        "coluna": "id_horario",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": "nextval('universidade.horario_id_horario_seq'::regclass)"
+      },
+      {
+        "tabela": "horario",
+        "coluna": "dia",
+        "ordem": 2,
+        "not_null": true,
+        "tipo_sql": "character varying(15)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "horario",
+        "coluna": "slot",
+        "ordem": 3,
+        "not_null": true,
+        "tipo_sql": "smallint",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [],
+    "pk": [
+      "id_horario"
+    ],
+    "id_natural": true,
+    "indices": [],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "dia",
+          "slot"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "int"
+          },
+          "dia": {
+            "bsonType": "string",
+            "maxLength": 15
+          },
+          "slot": {
+            "bsonType": "int"
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "leciona": {
+    "colunas": [
+      {
+        "tabela": "leciona",
+        "coluna": "id_turma",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "leciona",
+        "coluna": "mat_professor",
+        "ordem": 2,
+        "not_null": true,
+        "tipo_sql": "character varying(7)",
+        "dominio": "matricula",
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [
+      {
+        "nome": "fk_professor",
+        "filha": "leciona",
+        "colunas": [
+          "mat_professor"
+        ],
+        "pai": "professor",
+        "colunas_pai": [
+          "mat_professor"
+        ],
+        "on_delete": "CASCADE",
+        "on_update": "CASCADE",
+        "match": "s"
+      },
+      {
+        "nome": "fk_turma",
+        "filha": "leciona",
+        "colunas": [
+          "id_turma"
+        ],
+        "pai": "turma",
+        "colunas_pai": [
+          "id_turma"
+        ],
+        "on_delete": "CASCADE",
+        "on_update": "CASCADE",
+        "match": "s"
+      }
+    ],
+    "pk": [
+      "id_turma",
+      "mat_professor"
+    ],
+    "id_natural": false,
+    "indices": [
+      {
+        "nome": "pk_leciona",
+        "chaves": [
+          [
+            "id_turma",
+            1
+          ],
+          [
+            "mat_professor",
+            1
+          ]
+        ],
+        "unique": true
+      },
+      {
+        "nome": "ix_leciona_fk_professor",
+        "chaves": [
+          [
+            "mat_professor",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id_turma",
+          "mat_professor"
+        ],
+        "properties": {
+          "id_turma": {
+            "bsonType": "int"
+          },
+          "mat_professor": {
+            "bsonType": "string",
+            "maxLength": 7
+          },
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "plano": {
+    "colunas": [
+      {
+        "tabela": "plano",
+        "coluna": "id_projeto",
+        "ordem": 1,
+        "not_null": false,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "plano",
+        "coluna": "mat_professor",
+        "ordem": 2,
+        "not_null": false,
+        "tipo_sql": "character varying(7)",
+        "dominio": "matricula",
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "plano",
+        "coluna": "mat_estudante",
+        "ordem": 3,
+        "not_null": true,
+        "tipo_sql": "character varying(7)",
+        "dominio": "matricula",
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "plano",
+        "coluna": "ano",
+        "ordem": 4,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [
+      {
+        "nome": "fk_mat_estudante",
+        "filha": "plano",
+        "colunas": [
+          "mat_estudante"
+        ],
+        "pai": "estudante",
+        "colunas_pai": [
+          "mat_estudante"
+        ],
+        "on_delete": "SET NULL",
+        "on_update": "CASCADE",
+        "match": "s"
+      },
+      {
+        "nome": "fk_professor",
+        "filha": "plano",
+        "colunas": [
+          "mat_professor"
+        ],
+        "pai": "professor",
+        "colunas_pai": [
+          "mat_professor"
+        ],
+        "on_delete": "SET NULL",
+        "on_update": "CASCADE",
+        "match": "s"
+      },
+      {
+        "nome": "fk_projeto",
+        "filha": "plano",
+        "colunas": [
+          "id_projeto"
+        ],
+        "pai": "projeto",
+        "colunas_pai": [
+          "id_projeto"
+        ],
+        "on_delete": "CASCADE",
+        "on_update": "CASCADE",
+        "match": "s"
+      }
+    ],
+    "pk": [
+      "mat_estudante",
+      "ano"
+    ],
+    "id_natural": false,
+    "indices": [
+      {
+        "nome": "pk_plano",
+        "chaves": [
+          [
+            "mat_estudante",
+            1
+          ],
+          [
+            "ano",
+            1
+          ]
+        ],
+        "unique": true
+      },
+      {
+        "nome": "ix_plano_fk_professor",
+        "chaves": [
+          [
+            "mat_professor",
+            1
+          ]
+        ],
+        "unique": false
+      },
+      {
+        "nome": "ix_plano_fk_projeto",
+        "chaves": [
+          [
+            "id_projeto",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "id_projeto",
+          "mat_professor",
+          "mat_estudante",
+          "ano"
+        ],
+        "properties": {
+          "id_projeto": {
+            "bsonType": [
+              "int",
+              "null"
+            ]
+          },
+          "mat_professor": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 7
+          },
+          "mat_estudante": {
+            "bsonType": "string",
+            "maxLength": 7
+          },
+          "ano": {
+            "bsonType": "int"
+          },
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "professor": {
+    "colunas": [
+      {
+        "tabela": "professor",
+        "coluna": "mat_professor",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "character varying(7)",
+        "dominio": "matricula",
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "professor",
+        "coluna": "cpf",
+        "ordem": 2,
+        "not_null": false,
+        "tipo_sql": "numeric(13,0)",
+        "dominio": "tipo_cpf",
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "professor",
+        "coluna": "departamento",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "character varying(5)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "professor",
+        "coluna": "formacao",
+        "ordem": 4,
+        "not_null": false,
+        "tipo_sql": "universidade.tipo_formacao",
+        "dominio": null,
+        "valores_enum": [
+          "Graduação",
+          "Especialização",
+          "Mestrado",
+          "Doutorado"
+        ],
+        "padrao": null
+      },
+      {
+        "tabela": "professor",
+        "coluna": "data_admissao",
+        "ordem": 5,
+        "not_null": false,
+        "tipo_sql": "date",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "professor",
+        "coluna": "tipo_jornada_trabalho",
+        "ordem": 6,
+        "not_null": false,
+        "tipo_sql": "universidade.tipo_jornada",
+        "dominio": null,
+        "valores_enum": [
+          "20h",
+          "40h",
+          "DE"
+        ],
+        "padrao": null
+      },
+      {
+        "tabela": "professor",
+        "coluna": "salario",
+        "ordem": 7,
+        "not_null": false,
+        "tipo_sql": "double precision",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [
+      {
+        "nome": "fk_alocacao",
+        "filha": "professor",
+        "colunas": [
+          "departamento"
+        ],
+        "pai": "departamento",
+        "colunas_pai": [
+          "cod_depto"
+        ],
+        "on_delete": "SET NULL",
+        "on_update": "CASCADE",
+        "match": "s"
+      },
+      {
+        "nome": "fk_usuario",
+        "filha": "professor",
+        "colunas": [
+          "cpf"
+        ],
+        "pai": "usuario",
+        "colunas_pai": [
+          "cpf"
+        ],
+        "on_delete": "SET NULL",
+        "on_update": "CASCADE",
+        "match": "s"
+      }
+    ],
+    "pk": [
+      "mat_professor"
+    ],
+    "id_natural": true,
+    "indices": [
+      {
+        "nome": "professor_cpf_key",
+        "chaves": [
+          [
+            "cpf",
+            1
+          ]
+        ],
+        "unique": true,
+        "partialFilterExpression": {
+          "$and": [
+            {
+              "cpf": {
+                "$type": "string"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nome": "ix_professor_fk_alocacao",
+        "chaves": [
+          [
+            "departamento",
+            1
+          ]
+        ],
+        "unique": false
+      },
+      {
+        "nome": "ix_professor_fk_usuario",
+        "chaves": [
+          [
+            "cpf",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "cpf",
+          "departamento",
+          "formacao",
+          "data_admissao",
+          "tipo_jornada_trabalho",
+          "salario"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "maxLength": 7
+          },
+          "cpf": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9]{11,13}$"
+          },
+          "departamento": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 5
+          },
+          "formacao": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Graduação",
+              "Especialização",
+              "Mestrado",
+              "Doutorado",
+              null
+            ]
+          },
+          "data_admissao": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "tipo_jornada_trabalho": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "20h",
+              "40h",
+              "DE",
+              null
+            ]
+          },
+          "salario": {
+            "bsonType": [
+              "double",
+              "null"
+            ]
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "projeto": {
+    "colunas": [
+      {
+        "tabela": "projeto",
+        "coluna": "id_projeto",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "projeto",
+        "coluna": "descricao",
+        "ordem": 2,
+        "not_null": false,
+        "tipo_sql": "character varying",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [],
+    "pk": [
+      "id_projeto"
+    ],
+    "id_natural": true,
+    "indices": [],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "descricao"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "int"
+          },
+          "descricao": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "sala": {
+    "colunas": [
+      {
+        "tabela": "sala",
+        "coluna": "id_sala",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": "nextval('universidade.sala_id_sala_seq'::regclass)"
+      },
+      {
+        "tabela": "sala",
+        "coluna": "descricao",
+        "ordem": 2,
+        "not_null": false,
+        "tipo_sql": "character varying",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [],
+    "pk": [
+      "id_sala"
+    ],
+    "id_natural": true,
+    "indices": [],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "descricao"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "int"
+          },
+          "descricao": {
+            "bsonType": [
+              "string",
+              "null"
+            ]
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "semestre": {
+    "colunas": [
+      {
+        "tabela": "semestre",
+        "coluna": "ano",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "smallint",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "semestre",
+        "coluna": "semestre",
+        "ordem": 2,
+        "not_null": true,
+        "tipo_sql": "smallint",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "semestre",
+        "coluna": "data_inicio",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "date",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "semestre",
+        "coluna": "data_fom",
+        "ordem": 4,
+        "not_null": false,
+        "tipo_sql": "date",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [],
+    "pk": [
+      "ano",
+      "semestre"
+    ],
+    "id_natural": false,
+    "indices": [
+      {
+        "nome": "pk_semestre",
+        "chaves": [
+          [
+            "ano",
+            1
+          ],
+          [
+            "semestre",
+            1
+          ]
+        ],
+        "unique": true
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "ano",
+          "semestre",
+          "data_inicio",
+          "data_fom"
+        ],
+        "properties": {
+          "ano": {
+            "bsonType": "int"
+          },
+          "semestre": {
+            "bsonType": "int"
+          },
+          "data_inicio": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "data_fom": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "turma": {
+    "colunas": [
+      {
+        "tabela": "turma",
+        "coluna": "id_turma",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": "nextval('universidade.seq_turma'::regclass)"
+      },
+      {
+        "tabela": "turma",
+        "coluna": "cod_disc",
+        "ordem": 2,
+        "not_null": true,
+        "tipo_sql": "character varying(8)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "turma",
+        "coluna": "numero",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "turma",
+        "coluna": "ano",
+        "ordem": 4,
+        "not_null": false,
+        "tipo_sql": "smallint",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "turma",
+        "coluna": "semestre",
+        "ordem": 5,
+        "not_null": false,
+        "tipo_sql": "smallint",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [
+      {
+        "nome": "fk_disciplina",
+        "filha": "turma",
+        "colunas": [
+          "cod_disc"
+        ],
+        "pai": "disciplina",
+        "colunas_pai": [
+          "cod_disc"
+        ],
+        "on_delete": "CASCADE",
+        "on_update": "CASCADE",
+        "match": "s"
+      },
+      {
+        "nome": "fk_semestre",
+        "filha": "turma",
+        "colunas": [
+          "ano",
+          "semestre"
+        ],
+        "pai": "semestre",
+        "colunas_pai": [
+          "ano",
+          "semestre"
+        ],
+        "on_delete": "NO ACTION",
+        "on_update": "CASCADE",
+        "match": "s"
+      }
+    ],
+    "pk": [
+      "id_turma"
+    ],
+    "id_natural": true,
+    "indices": [
+      {
+        "nome": "uq_turma",
+        "chaves": [
+          [
+            "cod_disc",
+            1
+          ],
+          [
+            "numero",
+            1
+          ],
+          [
+            "semestre",
+            1
+          ],
+          [
+            "ano",
+            1
+          ]
+        ],
+        "unique": true,
+        "partialFilterExpression": {
+          "$and": [
+            {
+              "numero": {
+                "$type": "int"
+              }
+            },
+            {
+              "semestre": {
+                "$type": "int"
+              }
+            },
+            {
+              "ano": {
+                "$type": "int"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "nome": "ix_turma_fk_disciplina",
+        "chaves": [
+          [
+            "cod_disc",
+            1
+          ]
+        ],
+        "unique": false
+      },
+      {
+        "nome": "ix_turma_fk_semestre",
+        "chaves": [
+          [
+            "ano",
+            1
+          ],
+          [
+            "semestre",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "cod_disc",
+          "numero",
+          "ano",
+          "semestre"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "int"
+          },
+          "cod_disc": {
+            "bsonType": "string",
+            "maxLength": 8
+          },
+          "numero": {
+            "bsonType": [
+              "int",
+              "null"
+            ]
+          },
+          "ano": {
+            "bsonType": [
+              "int",
+              "null"
+            ]
+          },
+          "semestre": {
+            "bsonType": [
+              "int",
+              "null"
+            ]
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "usuario": {
+    "colunas": [
+      {
+        "tabela": "usuario",
+        "coluna": "cpf",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "numeric(13,0)",
+        "dominio": "tipo_cpf",
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "usuario",
+        "coluna": "nome",
+        "ordem": 2,
+        "not_null": true,
+        "tipo_sql": "character varying(100)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "usuario",
+        "coluna": "data_nascimento",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "date",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "usuario",
+        "coluna": "email",
+        "ordem": 4,
+        "not_null": false,
+        "tipo_sql": "character varying[]",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "usuario",
+        "coluna": "telefone",
+        "ordem": 5,
+        "not_null": false,
+        "tipo_sql": "character varying[]",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "usuario",
+        "coluna": "login",
+        "ordem": 6,
+        "not_null": false,
+        "tipo_sql": "character varying(45)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "usuario",
+        "coluna": "senha",
+        "ordem": 7,
+        "not_null": false,
+        "tipo_sql": "character varying(32)",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [],
+    "pk": [
+      "cpf"
+    ],
+    "id_natural": true,
+    "indices": [
+      {
+        "nome": "usuario_login_key",
+        "chaves": [
+          [
+            "login",
+            1
+          ]
+        ],
+        "unique": true,
+        "partialFilterExpression": {
+          "$and": [
+            {
+              "login": {
+                "$type": "string"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "nome",
+          "data_nascimento",
+          "email",
+          "telefone",
+          "login",
+          "senha"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9]{11,13}$"
+          },
+          "nome": {
+            "bsonType": "string",
+            "maxLength": 100
+          },
+          "data_nascimento": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "email": {
+            "bsonType": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "telefone": {
+            "bsonType": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "login": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 45
+          },
+          "senha": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 32
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "vinculo": {
+    "colunas": [
+      {
+        "tabela": "vinculo",
+        "coluna": "idvinculo",
+        "ordem": 1,
+        "not_null": true,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": "nextval('universidade.vinculo_idvinculo_seq'::regclass)"
+      },
+      {
+        "tabela": "vinculo",
+        "coluna": "mat_estudante",
+        "ordem": 2,
+        "not_null": false,
+        "tipo_sql": "character varying(7)",
+        "dominio": "matricula",
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "vinculo",
+        "coluna": "curso",
+        "ordem": 3,
+        "not_null": false,
+        "tipo_sql": "integer",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "vinculo",
+        "coluna": "data_entrada",
+        "ordem": 4,
+        "not_null": false,
+        "tipo_sql": "date",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      },
+      {
+        "tabela": "vinculo",
+        "coluna": "status",
+        "ordem": 5,
+        "not_null": false,
+        "tipo_sql": "universidade.status_estudante",
+        "dominio": null,
+        "valores_enum": [
+          "Ativo",
+          "Cancelada",
+          "Formando",
+          "Graduado"
+        ],
+        "padrao": null
+      },
+      {
+        "tabela": "vinculo",
+        "coluna": "data_saida",
+        "ordem": 6,
+        "not_null": false,
+        "tipo_sql": "date",
+        "dominio": null,
+        "valores_enum": null,
+        "padrao": null
+      }
+    ],
+    "fks": [
+      {
+        "nome": "fk_curso",
+        "filha": "vinculo",
+        "colunas": [
+          "curso"
+        ],
+        "pai": "curso",
+        "colunas_pai": [
+          "idcurso"
+        ],
+        "on_delete": "SET NULL",
+        "on_update": "CASCADE",
+        "match": "s"
+      },
+      {
+        "nome": "fk_estudabte",
+        "filha": "vinculo",
+        "colunas": [
+          "mat_estudante"
+        ],
+        "pai": "estudante",
+        "colunas_pai": [
+          "mat_estudante"
+        ],
+        "on_delete": "SET NULL",
+        "on_update": "CASCADE",
+        "match": "s"
+      }
+    ],
+    "pk": [
+      "idvinculo"
+    ],
+    "id_natural": true,
+    "indices": [
+      {
+        "nome": "ix_vinculo_fk_curso",
+        "chaves": [
+          [
+            "curso",
+            1
+          ]
+        ],
+        "unique": false
+      },
+      {
+        "nome": "ix_vinculo_fk_estudabte",
+        "chaves": [
+          [
+            "mat_estudante",
+            1
+          ]
+        ],
+        "unique": false
+      }
+    ],
+    "validador": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "_id",
+          "mat_estudante",
+          "curso",
+          "data_entrada",
+          "status",
+          "data_saida"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "int"
+          },
+          "mat_estudante": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "maxLength": 7
+          },
+          "curso": {
+            "bsonType": [
+              "int",
+              "null"
+            ]
+          },
+          "data_entrada": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "status": {
+            "bsonType": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Ativo",
+              "Cancelada",
+              "Formando",
+              "Graduado",
+              null
+            ]
+          },
+          "data_saida": {
+            "bsonType": [
+              "date",
+              "null"
+            ]
+          },
+          "_v": {
+            "bsonType": "int",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

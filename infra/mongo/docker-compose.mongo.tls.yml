@@ -1,0 +1,15 @@
+services:
+  mongo:
+    command:
+      - mongod
+      - --replSet
+      - rs0
+      - --keyFile
+      - /etc/mongo/keyfile
+      - --bind_ip_all
+      - --tlsMode
+      - requireTLS
+      - --tlsCertificateKeyFile
+      - /etc/mongo/tls/server.pem
+    volumes:
+      - ./tls/server.pem:/etc/mongo/tls/server.pem:ro

@@ -1,0 +1,31 @@
+services:
+  mongo-test:
+    image: mongo:7.0
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'try { rs.status().ok } catch(e) { rs.initiate({_id:\"rs0\",members:[{_id:0,host:\"mongo-test:27017\"}]}).ok }' | grep 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+  tests-mongo:
+    build:
+      context: .
+      dockerfile: Dockerfile.mongo.test
+    environment:
+      MONGO_URI: mongodb://mongo-test:27017/?replicaSet=rs0
+      MONGO_TEST_DB: universidade_mongo_test
+      MONGO_DB: universidade_mongo_test
+      API_KEY: test-api-key
+      MONGO_PLAN_PATH: /tests/evidencias/plano_mapeamento.json
+      DB_HOST: host.docker.internal
+      DB_PORT: 55432
+      DB_NAME: universidade_db
+      DB_USER: app_crud
+      DB_PASSWORD: app_test
+      DB_SSLMODE: disable
+    volumes:
+      - ./evidencias:/tests/evidencias
+      - ./docs:/tests/docs
+    depends_on:
+      mongo-test:
+        condition: service_healthy

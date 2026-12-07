@@ -1,0 +1,27 @@
+[
+  {
+    "colecao": "curso",
+    "_id": 6,
+    "finalidade": "curso de demonstração para ETL"
+  },
+  {
+    "colecao": "vinculo",
+    "_id": 15,
+    "finalidade": "vínculo válido para ETL"
+  },
+  {
+    "colecao": "vinculo",
+    "_id": 16,
+    "finalidade": "efeito SET NULL para ETL"
+  },
+  {
+    "colecao": "estudante",
+    "_id": "M066442",
+    "finalidade": "estudante de demonstração para ETL"
+  },
+  {
+    "colecao": "usuario",
+    "_id": "83148745191",
+    "finalidade": "usuário associado ao estudante"
+  }
+]

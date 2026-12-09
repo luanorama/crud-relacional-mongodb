@@ -6,7 +6,7 @@ from app.mongo.repositorios.base import EstudanteMongoRepositorio
 from app.rotas.comum import ou_404
 from app.seguranca import exigir_api_key
 
-router = APIRouter(prefix="/mongo/estudantes", tags=["mongo-estudantes"], dependencies=[Depends(exigir_api_key)])
+router = APIRouter(prefix="/mongo/estudantes", tags=["Parte 2 · Estudantes (MongoDB)"], dependencies=[Depends(exigir_api_key)])
 
 
 def repo(request: Request) -> EstudanteMongoRepositorio:

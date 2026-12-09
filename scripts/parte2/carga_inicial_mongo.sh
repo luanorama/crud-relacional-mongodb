@@ -6,5 +6,5 @@ if [[ "${1:-}" != "--confirmar-apagar" ]]; then
   exit 2
 fi
 
-python scripts/gerar_plano.py
-python scripts/migrar_pg_para_mongo.py --confirmar-apagar
+python scripts/parte2/gerar_plano.py
+python scripts/parte2/migrar_pg_para_mongo.py --confirmar-apagar

@@ -13,7 +13,7 @@ from app.mongo.mapeamento import montar_plano, registro_fks
 def escrever_documentacao(plano: dict) -> None:
     linhas = [
         "# Mapeamento PostgreSQL para MongoDB", "",
-        "Plano gerado do catálogo do schema `universidade` pelo script `scripts/gerar_plano.py`.", "",
+        "Plano gerado do catálogo do schema `universidade` pelo script `scripts/parte2/gerar_plano.py`.", "",
         "| Tabela | PK PostgreSQL | Campo Mongo | Tipo SQL | Obrigatório | Coleção |",
         "|---|---|---|---|---:|---|",
     ]
@@ -27,7 +27,7 @@ def escrever_documentacao(plano: dict) -> None:
     linhas += ["", "## Índices MongoDB", "", "As definições abaixo são geradas do catálogo, incluindo índices únicos parciais para preservar a semântica de `NULL` do PostgreSQL.", ""]
     for tabela, item in sorted(plano.items()):
         linhas.append(f"- `{tabela}`: " + ", ".join(f"`{i['nome']}`" for i in item["indices"]))
-    (ROOT / "docs" / "mapeamento_mongo.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    (ROOT / "docs" / "parte2" / "mapeamento_mongo.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
 
 
 def main() -> int:

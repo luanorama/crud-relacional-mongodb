@@ -48,7 +48,7 @@ def main() -> int:
             destino.parent.mkdir(parents=True, exist_ok=True)
             destino.write_text(json.dumps(plano, ensure_ascii=False, indent=2), encoding="utf-8")
             migrar(pg, banco_mongo(cliente), plano)
-        resultado = subprocess.run([sys.executable, str(ROOT / "scripts" / "validar_migracao.py")], cwd=ROOT, check=False)
+        resultado = subprocess.run([sys.executable, str(ROOT / "scripts" / "parte2" / "validar_migracao.py")], cwd=ROOT, check=False)
         return resultado.returncode
     finally:
         cliente.close()

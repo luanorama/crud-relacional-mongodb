@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DB_HOST="${DB_HOST:?Defina DB_HOST}"
 DB_PORT="${DB_PORT:-5432}"
 DB_NAME="${DB_NAME:-universidade_db}"

@@ -102,6 +102,7 @@ def _instalar_rotas(app: FastAPI) -> None:
 def criar_app() -> FastAPI:
     app = FastAPI(
         title="CRUD Universidade",
+        description="Parte 1: CRUD no PostgreSQL (RDS). Parte 2: CRUD no MongoDB (EC2), rotas com prefixo /mongo.",
         version="1.0.0",
         docs_url=CAMINHO_DOCS if settings.docs_ativo else None,
         redoc_url=None,

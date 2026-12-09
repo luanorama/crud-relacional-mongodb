@@ -87,7 +87,7 @@ def validar(pg, db, plano: dict) -> tuple[list[dict], list[str]]:
 
 
 def gravar_relatorio(relatorio: list[dict], problemas: list[str]) -> None:
-    linhas = ["# Validação da migração PostgreSQL para MongoDB", "", "Relatório gerado por `scripts/validar_migracao.py`.", "",
+    linhas = ["# Validação da migração PostgreSQL para MongoDB", "", "Relatório gerado por `scripts/parte2/validar_migracao.py`.", "",
         "| Tabela | PostgreSQL | MongoDB |", "|---|---:|---:|"]
     linhas.extend(f"| `{r['tabela']}` | {r['postgresql']} | {r['mongodb']} |" for r in relatorio)
     linhas += ["", f"Linhas comparadas: **{sum(r['postgresql'] for r in relatorio)}**.", f"Diferenças e violações: **{len(problemas)}**.", ""]
@@ -95,7 +95,7 @@ def gravar_relatorio(relatorio: list[dict], problemas: list[str]) -> None:
         linhas += ["## Problemas", ""] + [f"- {p}" for p in problemas]
     else:
         linhas.append("Nenhuma diferença campo a campo, chave repetida, órfão ou UNIQUE duplicado foi encontrada.")
-    (ROOT / "docs" / "validacao_migracao.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    (ROOT / "docs" / "parte2" / "validacao_migracao.md").write_text("\n".join(linhas) + "\n", encoding="utf-8")
 
 
 def main() -> int:

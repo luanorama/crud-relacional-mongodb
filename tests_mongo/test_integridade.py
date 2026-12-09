@@ -13,7 +13,7 @@ from app.mongo.integridade import MotorIntegridade
 from app.mongo.erros_mongo import FkViolada, instalar_erros_mongo
 from app.mongo.rotas import cursos as cursos_router
 from app.mongo.rotas import estudantes as estudantes_router
-from scripts.criar_colecoes import preparar_colecoes
+from scripts.parte2.criar_colecoes import preparar_colecoes
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN_PATH = ROOT / "evidencias" / "plano_mapeamento.json"

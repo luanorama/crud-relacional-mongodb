@@ -13,7 +13,7 @@ from app.rotas.comum import Paginacao, obter_paginacao, ou_404
 from app.seguranca import exigir_api_key
 from app.servicos import criar_professor
 
-router = APIRouter(prefix="/professores", tags=["professores"], dependencies=[Depends(exigir_api_key)])
+router = APIRouter(prefix="/professores", tags=["Parte 1 · Professores"], dependencies=[Depends(exigir_api_key)])
 
 
 def obter_professor_repositorio(

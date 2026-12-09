@@ -1,6 +1,6 @@
 # Mapeamento PostgreSQL para MongoDB
 
-Plano gerado do catálogo do schema `universidade` pelo script `scripts/gerar_plano.py`.
+Plano gerado do catálogo do schema `universidade` pelo script `scripts/parte2/gerar_plano.py`.
 
 | Tabela | PK PostgreSQL | Campo Mongo | Tipo SQL | Obrigatório | Coleção |
 |---|---|---|---|---:|---|

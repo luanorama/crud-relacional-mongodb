@@ -8,7 +8,7 @@ from typing import Any
 
 import httpx
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
 from app.constantes import NOME_HEADER_API_KEY
 from app.evidencia import registrar_linha

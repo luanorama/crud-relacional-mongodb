@@ -12,7 +12,7 @@ from app.repositorios.semestre import SemestreRepositorio
 from app.rotas.comum import Paginacao, obter_paginacao_auxiliares
 from app.seguranca import exigir_api_key
 
-router = APIRouter(tags=["auxiliares"], dependencies=[Depends(exigir_api_key)])
+router = APIRouter(tags=["Parte 1 · Consultas auxiliares"], dependencies=[Depends(exigir_api_key)])
 
 
 def obter_semestre_repositorio(

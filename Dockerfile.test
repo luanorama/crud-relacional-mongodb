@@ -6,6 +6,5 @@ COPY src ./src
 COPY tests ./tests
 COPY tests_mongo ./tests_mongo
 COPY scripts ./scripts
-COPY sql/explain_busca_pk.sql ./sql/explain_busca_pk.sql
 ENV PYTHONPATH=/tests/src PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 CMD ["python", "-m", "pytest", "-q", "tests"]

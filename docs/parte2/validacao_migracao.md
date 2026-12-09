@@ -1,6 +1,6 @@
 # Validação da migração PostgreSQL para MongoDB
 
-Relatório gerado por `scripts/validar_migracao.py`.
+Relatório gerado por `scripts/parte2/validar_migracao.py`.
 
 | Tabela | PostgreSQL | MongoDB |
 |---|---:|---:|

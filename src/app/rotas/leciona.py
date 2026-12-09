@@ -11,7 +11,7 @@ from app.repositorios.base import Linha
 from app.rotas.comum import Paginacao, obter_paginacao, ou_404
 from app.seguranca import exigir_api_key
 
-router = APIRouter(prefix="/leciona", tags=["leciona"], dependencies=[Depends(exigir_api_key)])
+router = APIRouter(prefix="/leciona", tags=["Parte 1 · Leciona"], dependencies=[Depends(exigir_api_key)])
 
 
 def obter_leciona_repositorio(

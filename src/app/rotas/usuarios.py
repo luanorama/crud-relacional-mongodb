@@ -11,7 +11,7 @@ from app.repositorios.usuario import UsuarioRepositorio
 from app.rotas.comum import Paginacao, obter_paginacao, ou_404
 from app.seguranca import exigir_api_key
 
-router = APIRouter(prefix="/usuarios", tags=["usuarios"], dependencies=[Depends(exigir_api_key)])
+router = APIRouter(prefix="/usuarios", tags=["Parte 1 · Usuários"], dependencies=[Depends(exigir_api_key)])
 
 
 def obter_usuario_repositorio(

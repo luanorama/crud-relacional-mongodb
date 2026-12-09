@@ -16,7 +16,7 @@ from bson import ObjectId
 
 from app.config import settings as pg_settings
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PK = {"usuario": "cpf", "estudante": "mat_estudante", "curso": "idcurso", "vinculo": "idvinculo"}
 SELECTS = {
     "usuario": "SELECT cpf::text AS cpf,nome,data_nascimento,email,telefone,login FROM universidade.usuario WHERE cpf=%s",
@@ -493,7 +493,7 @@ def main() -> int:
             linhas = []
 
         saida = [
-            "# Relatório CRUD MongoDB e SQL direto", "",
+            "# Evidências do CRUD MongoDB (Parte 2)", "",
             f"API Mongo: `{api_url}`", f"Banco Mongo: `{db_name}`", "",
             "As seções abaixo registram pedido, status, snapshots antes/depois e efeito referencial. "
             "Para usuário, a comparação usa a rota da Parte 1 quando `P1_API_URL` está definida e confirma o estado por SELECT direto. "
@@ -531,9 +531,9 @@ def main() -> int:
                   "## Linhas mantidas para a Parte 3", "",
                   ("`--preservar-para-etl` foi usado; os documentos abaixo permanecem no MongoDB e no PostgreSQL para leitura pelo ETL:" if args.preservar_para_etl else "Sem `--preservar-para-etl`, todas as linhas temporárias foram removidas."), "",
                   "```json", json.dumps(linhas, ensure_ascii=False, indent=2), "```", ""]
-        (ROOT / "docs" / "relatorio_crud_mongo.md").write_text("\n".join(saida), encoding="utf-8")
+        (ROOT / "docs" / "parte2" / "evidencias_crud.md").write_text("\n".join(saida), encoding="utf-8")
         (ROOT / "evidencias" / "mongo_linhas_inseridas.json").write_text(json.dumps(linhas, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Relatório escrito em {ROOT / 'docs' / 'relatorio_crud_mongo.md'}")
+        print(f"Relatório escrito em {ROOT / 'docs' / 'parte2' / 'evidencias_crud.md'}")
         print(f"Linhas preservadas para ETL: {len(linhas)}")
     finally:
         conexao_pg.close()

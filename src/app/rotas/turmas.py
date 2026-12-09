@@ -11,7 +11,7 @@ from app.repositorios.base import Linha
 from app.rotas.comum import Paginacao, obter_paginacao, ou_404
 from app.seguranca import exigir_api_key
 
-router = APIRouter(prefix="/turmas", tags=["turmas"], dependencies=[Depends(exigir_api_key)])
+router = APIRouter(prefix="/turmas", tags=["Parte 1 · Turmas"], dependencies=[Depends(exigir_api_key)])
 
 
 def obter_turma_repositorio(

@@ -1,5 +1,14 @@
 # CRUD Universidade — Partes 1 e 2
 
+> [!IMPORTANT]
+> ## Professor, este é o vídeo atualizado da apresentação
+>
+> O vídeo abaixo substitui a versão enviada anteriormente. Ele mostra todas as operações do CRUD da Parte 1 (PostgreSQL no RDS) e da Parte 2 (MongoDB na EC2).
+>
+> [![Vídeo atualizado da apresentação](https://img.youtube.com/vi/ybC2krfGeU8/maxresdefault.jpg)](https://youtu.be/ybC2krfGeU8)
+>
+> **Link direto: https://youtu.be/ybC2krfGeU8**
+
 Trabalho prático de Engenharia de Dados (DCOMP/UFS). Uma única API em Python/FastAPI atende as duas partes:
 
 - **Parte 1 — CRUD relacional:** PostgreSQL no Amazon RDS, com CRUD de `usuario`, `professor`, `turma` e `leciona`.
